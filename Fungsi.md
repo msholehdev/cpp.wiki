@@ -287,3 +287,71 @@ Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dap
        func();
    }
    ```
+31. **Fungsi `__func__`**: Variabel predefinisi yang memberikan nama fungsi saat ini.
+   ```cpp
+   void myFunction() {
+       cout << __func__ << " is called." << endl;
+   }
+   ```
+
+32. **Fungsi `std::bind`**: Memungkinkan pembuatan fungsi dari fungsi lain dengan mengikat beberapa parameter.
+   ```cpp
+   #include <functional>
+
+   void printSum(int a, int b) {
+       cout << a + b << endl;
+   }
+
+   int main() {
+       auto boundFunc = std::bind(printSum, 5, std::placeholders::_1);
+       boundFunc(10); // Output: 15
+       return 0;
+   }
+   ```
+
+33. **Fungsi `std::forward`**: Meneruskan parameter dengan menjaga referensi dan kualifikasi aslinya, sering digunakan dengan r-value references dan perfect forwarding.
+   ```cpp
+   template<typename T>
+   void wrapper(T&& param) {
+       actualFunction(std::forward<T>(param));
+   }
+   ```
+
+34. **Fungsi `std::move`**: Mengonversi l-value menjadi r-value, sering digunakan untuk optimalisasi move semantics.
+   ```cpp
+   std::string str = "Hello";
+   std::string movedStr = std::move(str); // str sekarang dalam state yang tidak ditentukan
+   ```
+
+35. **Fungsi `std::invoke`**: Menggunakan objek fungsi (termasuk pointer ke fungsi dan pointer ke metode) dengan sintaks yang seragam.
+   ```cpp
+   struct S {
+       void memberFunction(int x) {
+           std::cout << x << std::endl;
+       }
+   };
+
+   S obj;
+   std::invoke(&S::memberFunction, obj, 42);
+   ```
+
+36. **Fungsi `std::apply`**: Menerapkan fungsi atau lambdas pada tupel elemen sebagai parameter.
+   ```cpp
+   auto sum = [](int a, int b) { return a + b; };
+   std::tuple<int, int> myTuple = std::make_tuple(10, 20);
+   std::cout << std::apply(sum, myTuple); // Output: 30
+   ```
+
+37. **Fungsi `std::reference_wrapper`**: Memungkinkan penyimpanan referensi di dalam container yang biasanya memerlukan kopisemantik.
+   ```cpp
+   std::vector<std::reference_wrapper<int>> vec;
+   int x = 42, y = 43;
+   vec.push_back(x);
+   vec.push_back(y);
+   ```
+
+38. **Fungsi `std::async`**: Membuat task asynchronous yang akan dieksekusi di thread yang berbeda.
+   ```cpp
+   auto future = std::async([]() { return 42; });
+   int result = future.get(); // menunggu hasil dan mendapatkan nilai 42
+   ```
