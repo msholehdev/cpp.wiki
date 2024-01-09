@@ -355,3 +355,6 @@ Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dap
    auto future = std::async([]() { return 42; });
    int result = future.get(); // menunggu hasil dan mendapatkan nilai 42
    ```
+Dan masih banyak lagi..
+
+Dengan fitur-fitur ini dan banyak lagi, C++ terus memperkaya ekosistemnya untuk mendukung pengembangan perangkat lunak yang lebih canggih, aman, dan efisien.
