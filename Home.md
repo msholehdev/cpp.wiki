@@ -203,3 +203,87 @@ Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dap
        // ...
    }
    ```
+23. **Fungsi `mutable` pada Variabel Anggota**: Mengizinkan variabel anggota sebuah objek yang bersifat `const` untuk tetap dapat diubah.
+   ```cpp
+   class MyClass {
+   private:
+       mutable int value;
+   public:
+       void setValue(int val) const {
+           value = val;
+       }
+   };
+   ```
+
+24. **Fungsi `typename`**: Digunakan dalam beberapa konteks template untuk menunjukkan bahwa suatu nama merupakan tipe.
+   ```cpp
+   template <typename T>
+   void printTypeName(T value) {
+       typename T::iterator it; // menganggap T memiliki tipe iterator
+       // ...
+   }
+   ```
+
+25. **Fungsi `decltype` dalam Template**: Menggunakan `decltype` dalam konteks template untuk mendapatkan tipe variabel atau ekspresi.
+   ```cpp
+   template <typename T, typename U>
+   auto add(T a, U b) -> decltype(a + b) {
+       return a + b;
+   }
+   ```
+
+26. **Fungsi `virtual` dengan Override dan Final**: Menambahkan kata kunci `override` dan `final` untuk memberi tahu kompilator tentang penggunaan kelas dan fungsi virtual.
+   ```cpp
+   class Base {
+   public:
+       virtual void myFunction() {
+           // ...
+       }
+   };
+
+   class Derived : public Base {
+   public:
+       void myFunction() override final {
+           // ...
+       }
+   };
+   ```
+
+27. **Fungsi `thread`**: Menginisialisasi thread baru untuk menjalankan fungsi secara paralel.
+   ```cpp
+   #include <thread>
+
+   void myThreadFunction() {
+       // ...
+   }
+
+   int main() {
+       std::thread t1(myThreadFunction);
+       t1.join();
+       return 0;
+   }
+   ```
+
+28. **Fungsi `static_assert`**: Memastikan bahwa sebuah ekspresi konstan diperiksa pada saat kompilasi.
+   ```cpp
+   static_assert(sizeof(int) == 4, "int harus berukuran 4 byte");
+   ```
+
+29. **Fungsi `constexpr` pada Fungsi Anggota**: Menggunakan `constexpr` untuk mendeklarasikan fungsi anggota sebagai konstanta ekspresi.
+   ```cpp
+   class MyClass {
+   public:
+       constexpr int getValue() const {
+           return 42;
+       }
+   };
+   ```
+
+30. **Fungsi `std::function`**: Menggunakan objek fungsi yang dapat menyimpan dan mengambil fungsi atau lambda yang berbeda tipe.
+   ```cpp
+   #include <functional>
+
+   void executeFunction(const std::function<void()>& func) {
+       func();
+   }
+   ```
