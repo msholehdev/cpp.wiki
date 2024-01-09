@@ -76,7 +76,7 @@ Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dap
    ```
 
 10. **Fungsi Templat**: Fungsi yang dapat bekerja dengan berbagai tipe data, serupa dengan kelas templat.
-   ```cpp
+  ```cpp
    template <typename T>
    T getMax(T a, T b) {
        return (a > b) ? a : b;
@@ -89,6 +89,7 @@ Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dap
        return x * x;
    }
    ```
+
 
 12. **Fungsi `noexcept`**: Fungsi yang menjamin bahwa ia tidak akan melempar pengecualian selama eksekusi.
    ```cpp
@@ -134,4 +135,71 @@ Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dap
            // ...
        }
    };
+   ```
+16. **Fungsi `delete` dan `default` pada Konstruktor**: Memberikan kontrol tambahan atas fungsi khusus seperti konstruktor dan destruktor.
+   ```cpp
+   class MyClass {
+   public:
+       MyClass() = default;   // menghasilkan konstruktor default
+       MyClass(const MyClass&) = delete;  // mencegah copy constructor
+   };
+   ```
+
+17. **Fungsi `decltype`**: Mengembalikan tipe dari ekspresi atau variabel.
+   ```cpp
+   decltype(42) myFunction() {
+       return 42;
+   }
+   ```
+
+18. **Fungsi `decltype(auto)`**: Menggunakan `decltype` untuk menentukan tipe kembalian fungsi.
+   ```cpp
+   auto myFunction() -> decltype(auto) {
+       return 42;
+   }
+   ```
+
+19. **Fungsi Friend**: Memberi akses ke fungsi private atau protected dalam sebuah kelas kepada kelas atau fungsi lain.
+   ```cpp
+   class MyClass {
+   private:
+       int value;
+   public:
+       friend void setValue(MyClass& obj, int val);
+   };
+
+   void setValue(MyClass& obj, int val) {
+       obj.value = val;
+   }
+   ```
+
+20. **Fungsi `constexpr` pada Konstruktor**: Menggunakan `constexpr` pada konstruktor untuk memastikan objek dapat dibuat sebagai konstanta ekspresi.
+   ```cpp
+   class Circle {
+   public:
+       constexpr Circle(double r) : radius(r) {}
+       double area() const { return 3.14159 * radius * radius; }
+   private:
+       double radius;
+   };
+
+   constexpr Circle smallCircle(2.0);
+   ```
+
+21. **Fungsi `extern "C"`**: Menggunakan fungsi C dalam konteks C++ dengan menyatakan spesifikasi eksternal C.
+   ```cpp
+   extern "C" {
+       void cFunction(int value);
+   }
+   ```
+
+22. **Fungsi `throw()` atau `noexcept`**: Mendefinisikan spesifikasi untuk pengecualian yang mungkin dihasilkan oleh fungsi.
+   ```cpp
+   void myFunction() throw() {
+       // ...
+   }
+
+   void myOtherFunction() noexcept {
+       // ...
+   }
    ```
