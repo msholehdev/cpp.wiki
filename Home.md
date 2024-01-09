@@ -1,6 +1,137 @@
 Dalam C++, fungsi digunakan untuk mengorganisir kode ke dalam blok-blok yang dapat dipanggil berulang-ulang. Berikut adalah beberapa jenis fungsi yang dapat didefinisikan dalam C++:
 
 1. **Fungsi Void**: Fungsi yang tidak mengembalikan nilai.
-`void printMessage() {
+   ```cpp
+   void printMessage() {
        cout << "Hello, World!" << endl;
-   }`
+   }
+   ```
+2. **Fungsi dengan Return Value**: Fungsi yang mengembalikan nilai tertentu.
+   ```cpp
+   int add(int a, int b) {
+       return a + b;
+   }
+   ```
+
+3. **Fungsi Overloaded**: Fungsi dengan nama yang sama tetapi dengan parameter yang berbeda.
+   ```cpp
+   int multiply(int a, int b) {
+       return a * b;
+   }
+
+   double multiply(double a, double b) {
+       return a * b;
+   }
+   ```
+
+4. **Fungsi Rekursif**: Fungsi yang memanggil dirinya sendiri.
+   ```cpp
+   int factorial(int n) {
+       if (n <= 1)
+           return 1;
+       else
+           return n * factorial(n - 1);
+   }
+   ```
+
+5. **Fungsi Inline**: Fungsi kecil yang diekspansi oleh kompiler pada saat pemanggilan, mengurangi overhead pemanggilan fungsi.
+   ```cpp
+   inline int square(int x) {
+       return x * x;
+   }
+   ```
+
+6. **Fungsi Lambda**: Fungsi anonim yang dapat didefinisikan secara langsung tanpa nama.
+   ```cpp
+   auto add = [](int a, int b) { return a + b; };
+   ```
+
+7. **Fungsi dengan Default Parameter**: Fungsi yang memiliki nilai default untuk beberapa atau semua parameter.
+   ```cpp
+   void display(char c = '*', int n = 1) {
+       for (int i = 0; i < n; i++) {
+           cout << c;
+       }
+       cout << endl;
+   }
+   ```
+
+8. **Fungsi dengan Parameter Variadic**: Fungsi yang dapat menerima jumlah argumen yang berbeda.
+   ```cpp
+   void printValues(int count, ...) {
+       va_list args;
+       va_start(args, count);
+       for (int i = 0; i < count; ++i) {
+           cout << va_arg(args, int) << " ";
+       }
+       va_end(args);
+   }
+   ```
+
+9. **Fungsi Static**: Fungsi yang bersifat lokal pada file sumber di mana ia didefinisikan dan tidak dapat diakses dari file sumber lain menggunakan kualifikasi `static`.
+   ```cpp
+   static void internalFunction() {
+       // ...
+   }
+   ```
+
+10. **Fungsi Templat**: Fungsi yang dapat bekerja dengan berbagai tipe data, serupa dengan kelas templat.
+   ```cpp
+   template <typename T>
+   T getMax(T a, T b) {
+       return (a > b) ? a : b;
+   }
+   ```
+
+11. **Fungsi `constexpr`**: Fungsi yang dievaluasi pada saat kompilasi dan digunakan untuk komputasi konstan.
+   ```cpp
+   constexpr int square(int x) {
+       return x * x;
+   }
+   ```
+
+12. **Fungsi `noexcept`**: Fungsi yang menjamin bahwa ia tidak akan melempar pengecualian selama eksekusi.
+   ```cpp
+   void myFunction() noexcept {
+       // ...
+   }
+   ```
+
+13. **Fungsi `inline` pada Implementasi**: Dalam banyak kasus, fungsi `inline` dapat didefinisikan secara eksplisit di luar deklarasi kelas, memungkinkan definisi lebih fleksibel.
+   ```cpp
+   class MyClass {
+   public:
+       inline void display();
+   };
+
+   void MyClass::display() {
+       // implementasi
+   }
+   ```
+
+14. **Fungsi `virtual`**: Dikombinasikan dengan polimorfisme untuk memungkinkan fungsi yang berbeda dalam kelas turunan.
+   ```cpp
+   class Base {
+   public:
+       virtual void myFunction() {
+           cout << "Base function." << endl;
+       }
+   };
+
+   class Derived : public Base {
+   public:
+       void myFunction() override {
+           cout << "Derived function." << endl;
+       }
+   };
+   ```
+
+15. **Fungsi `explicit` pada Konstruktor**: Meskipun ini adalah konstruktor, konsepnya mirip dengan fungsi dalam konteks bahwa ia memiliki parameter dan dapat memiliki kualifikasi `explicit`.
+   ```cpp
+   class MyClass {
+   public:
+       explicit MyClass(int x) {
+           // ...
+       }
+   };
+   ```
