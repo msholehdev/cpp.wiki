@@ -15,6 +15,7 @@ Example:
 ```cpp
 #include <iostream>
 
+//Defining the template
 template <typename T>
 T add(T a, T b) {
     return a + b;
